@@ -1,0 +1,51 @@
+﻿scenario_id,repetition,seed,started_utc,completed,attempted,pending,total_minutes,exception,log_file,scenario_name,kind,baseline_completed,baseline_minutes,reduction_pct
+S01,1,20261119,2026-10-18T16:39:46.416101+00:00,4,4,0,16.7,,logs/S01_rep01_seed20261119.jsonl,Carga estándar,normal,4,16.7,0.0
+S01,2,20261120,2026-10-18T16:39:46.417248+00:00,4,4,0,15.72,,logs/S01_rep02_seed20261120.jsonl,Carga estándar,normal,4,15.76,0.25380710659897937
+S01,3,20261121,2026-10-18T16:39:46.418623+00:00,4,4,0,15.62,,logs/S01_rep03_seed20261121.jsonl,Carga estándar,normal,4,15.54,-0.5148005148005153
+S01,4,20261122,2026-10-18T16:39:46.419679+00:00,4,4,0,16.38,,logs/S01_rep04_seed20261122.jsonl,Carga estándar,normal,4,16.37,-0.06108735491751992
+S01,5,20261123,2026-10-18T16:39:46.420538+00:00,4,4,0,16.37,,logs/S01_rep05_seed20261123.jsonl,Carga estándar,normal,4,16.54,1.0278113663845112
+S02,1,20261219,2026-10-18T16:39:46.422192+00:00,1,1,0,4.23,,logs/S02_rep01_seed20261219.jsonl,Carga baja: un pedido,limit,1,4.23,0.0
+S02,2,20261220,2026-10-18T16:39:46.422923+00:00,1,1,0,4.07,,logs/S02_rep02_seed20261220.jsonl,Carga baja: un pedido,limit,1,4.07,0.0
+S02,3,20261221,2026-10-18T16:39:46.424014+00:00,1,1,0,3.79,,logs/S02_rep03_seed20261221.jsonl,Carga baja: un pedido,limit,1,3.79,0.0
+S02,4,20261222,2026-10-18T16:39:46.424630+00:00,1,1,0,3.84,,logs/S02_rep04_seed20261222.jsonl,Carga baja: un pedido,limit,1,3.84,0.0
+S02,5,20261223,2026-10-18T16:39:46.425197+00:00,1,1,0,4.09,,logs/S02_rep05_seed20261223.jsonl,Carga baja: un pedido,limit,1,4.09,0.0
+S03,1,20261319,2026-10-18T16:39:46.426261+00:00,6,6,0,24.65,,logs/S03_rep01_seed20261319.jsonl,Carga alta: seis pedidos,normal,6,24.7,0.2024291497975737
+S03,2,20261320,2026-10-18T16:39:46.427645+00:00,6,6,0,23.3,,logs/S03_rep02_seed20261320.jsonl,Carga alta: seis pedidos,normal,6,23.48,0.7666098807495729
+S03,3,20261321,2026-10-18T16:39:46.429063+00:00,6,6,0,24.26,,logs/S03_rep03_seed20261321.jsonl,Carga alta: seis pedidos,normal,6,24.09,-0.7056870070568771
+S03,4,20261322,2026-10-18T16:39:46.430610+00:00,6,6,0,23.95,,logs/S03_rep04_seed20261322.jsonl,Carga alta: seis pedidos,normal,6,24.16,0.8692052980132486
+S03,5,20261323,2026-10-18T16:39:46.431947+00:00,6,6,0,24.69,,logs/S03_rep05_seed20261323.jsonl,Carga alta: seis pedidos,normal,6,24.68,-0.04051863857375026
+S04,1,20261419,2026-10-18T16:39:46.433233+00:00,4,4,0,18.97,,logs/S04_rep01_seed20261419.jsonl,Prioridad alta,limit,4,16.97,-11.785503830288746
+S04,2,20261420,2026-10-18T16:39:46.434208+00:00,4,4,0,18.29,,logs/S04_rep02_seed20261420.jsonl,Prioridad alta,limit,4,16.29,-12.277470841006753
+S04,3,20261421,2026-10-18T16:39:46.435423+00:00,4,4,0,18.51,,logs/S04_rep03_seed20261421.jsonl,Prioridad alta,limit,4,16.51,-12.113870381586917
+S04,4,20261422,2026-10-18T16:39:46.436454+00:00,4,4,0,17.77,,logs/S04_rep04_seed20261422.jsonl,Prioridad alta,limit,4,16.02,-10.923845193508114
+S04,5,20261423,2026-10-18T16:39:46.437409+00:00,4,4,0,17.88,,logs/S04_rep05_seed20261423.jsonl,Prioridad alta,limit,4,15.78,-13.307984790874523
+S05,1,20261519,2026-10-18T16:39:46.438483+00:00,4,4,0,17.36,,logs/S05_rep01_seed20261519.jsonl,Prioridad baja,limit,4,15.61,-11.210762331838566
+S05,2,20261520,2026-10-18T16:39:46.439368+00:00,4,4,0,17.73,,logs/S05_rep02_seed20261520.jsonl,Prioridad baja,limit,4,15.7,-12.929936305732493
+S05,3,20261521,2026-10-18T16:39:46.440230+00:00,4,4,0,17.8,,logs/S05_rep03_seed20261521.jsonl,Prioridad baja,limit,4,16.06,-10.834371108343724
+S05,4,20261522,2026-10-18T16:39:46.441141+00:00,4,4,0,18.12,,logs/S05_rep04_seed20261522.jsonl,Prioridad baja,limit,4,15.88,-14.105793450881613
+S05,5,20261523,2026-10-18T16:39:46.441967+00:00,4,4,0,17.95,,logs/S05_rep05_seed20261523.jsonl,Prioridad baja,limit,4,16.08,-11.629353233830852
+S06,1,20261619,2026-10-18T16:39:46.442950+00:00,4,4,0,18.02,,logs/S06_rep01_seed20261619.jsonl,Un operario disponible,limit,4,20.03,10.034947578632059
+S06,2,20261620,2026-10-18T16:39:46.443770+00:00,4,4,0,18.24,,logs/S06_rep02_seed20261620.jsonl,Un operario disponible,limit,4,20.23,9.836875926841335
+S06,3,20261621,2026-10-18T16:39:46.444776+00:00,4,4,0,18.59,,logs/S06_rep03_seed20261621.jsonl,Un operario disponible,limit,4,20.59,9.713453132588636
+S06,4,20261622,2026-10-18T16:39:46.445793+00:00,4,4,0,17.81,,logs/S06_rep04_seed20261622.jsonl,Un operario disponible,limit,4,19.81,10.095911155981828
+S06,5,20261623,2026-10-18T16:39:46.446619+00:00,4,4,0,18.29,,logs/S06_rep05_seed20261623.jsonl,Un operario disponible,limit,4,20.29,9.857072449482503
+S07,1,20261719,2026-10-18T16:39:46.447701+00:00,4,4,0,19.51,,logs/S07_rep01_seed20261719.jsonl,Ubicaciones repetidas,limit,4,19.39,-0.6188757091284218
+S07,2,20261720,2026-10-18T16:39:46.448793+00:00,4,4,0,18.26,,logs/S07_rep02_seed20261720.jsonl,Ubicaciones repetidas,limit,4,18.29,0.16402405686165986
+S07,3,20261721,2026-10-18T16:39:46.450178+00:00,4,4,0,18.96,,logs/S07_rep03_seed20261721.jsonl,Ubicaciones repetidas,limit,4,19.04,0.4201680672268818
+S07,4,20261722,2026-10-18T16:39:46.451111+00:00,4,4,0,19.73,,logs/S07_rep04_seed20261722.jsonl,Ubicaciones repetidas,limit,4,19.65,-0.4071246819338517
+S07,5,20261723,2026-10-18T16:39:46.451907+00:00,4,4,0,19.84,,logs/S07_rep05_seed20261723.jsonl,Ubicaciones repetidas,limit,4,19.75,-0.4556962025316449
+S08,1,20261819,2026-10-18T16:39:46.452885+00:00,4,4,0,19.37,,logs/S08_rep01_seed20261819.jsonl,Entorno adverso: mayor variabilidad de viaje,adverse,4,19.37,0.0
+S08,2,20261820,2026-10-18T16:39:46.453848+00:00,4,4,0,20.82,,logs/S08_rep02_seed20261820.jsonl,Entorno adverso: mayor variabilidad de viaje,adverse,4,20.83,0.04800768122898709
+S08,3,20261821,2026-10-18T16:39:46.454900+00:00,4,4,0,19.89,,logs/S08_rep03_seed20261821.jsonl,Entorno adverso: mayor variabilidad de viaje,adverse,4,20.09,0.9955201592832219
+S08,4,20261822,2026-10-18T16:39:46.455791+00:00,4,4,0,20.46,,logs/S08_rep04_seed20261822.jsonl,Entorno adverso: mayor variabilidad de viaje,adverse,4,20.46,0.0
+S08,5,20261823,2026-10-18T16:39:46.456658+00:00,4,4,0,19.38,,logs/S08_rep05_seed20261823.jsonl,Entorno adverso: mayor variabilidad de viaje,adverse,4,19.38,0.0
+S09,1,20261919,2026-10-18T16:39:46.457730+00:00,0,4,4,0.0,KeyError: 'Z99',logs/S09_rep01_seed20261919.jsonl,Falla esperada: ubicación inválida,failure,0,,
+S09,2,20261920,2026-10-18T16:39:46.458177+00:00,0,4,4,0.0,KeyError: 'Z99',logs/S09_rep02_seed20261920.jsonl,Falla esperada: ubicación inválida,failure,0,,
+S09,3,20261921,2026-10-18T16:39:46.458805+00:00,0,4,4,0.0,KeyError: 'Z99',logs/S09_rep03_seed20261921.jsonl,Falla esperada: ubicación inválida,failure,0,,
+S09,4,20261922,2026-10-18T16:39:46.459399+00:00,0,4,4,0.0,KeyError: 'Z99',logs/S09_rep04_seed20261922.jsonl,Falla esperada: ubicación inválida,failure,0,,
+S09,5,20261923,2026-10-18T16:39:46.460003+00:00,0,4,4,0.0,KeyError: 'Z99',logs/S09_rep05_seed20261923.jsonl,Falla esperada: ubicación inválida,failure,0,,
+S10,1,20262019,2026-10-18T16:39:46.460497+00:00,0,4,4,0.0,,logs/S10_rep01_seed20262019.jsonl,Falla esperada: sin operarios disponibles,failure,0,0.0,
+S10,2,20262020,2026-10-18T16:39:46.461272+00:00,0,4,4,0.0,,logs/S10_rep02_seed20262020.jsonl,Falla esperada: sin operarios disponibles,failure,0,0.0,
+S10,3,20262021,2026-10-18T16:39:46.461697+00:00,0,4,4,0.0,,logs/S10_rep03_seed20262021.jsonl,Falla esperada: sin operarios disponibles,failure,0,0.0,
+S10,4,20262022,2026-10-18T16:39:46.462065+00:00,0,4,4,0.0,,logs/S10_rep04_seed20262022.jsonl,Falla esperada: sin operarios disponibles,failure,0,0.0,
+S10,5,20262023,2026-10-18T16:39:46.462557+00:00,0,4,4,0.0,,logs/S10_rep05_seed20262023.jsonl,Falla esperada: sin operarios disponibles,failure,0,0.0,

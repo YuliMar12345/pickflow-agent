@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Salidas generadas al ejecutar fase3_tests.py o la app (en la raíz).
+# Los resultados publicados de la Fase 3 están versionados en fase3/.
+/logs/
+/resultados/

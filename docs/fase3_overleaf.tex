@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,booktabs,longtable,array,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\geometry{left=1.8cm,right=1.8cm,top=2cm,bottom=2cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\emergencystretch=2em
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\begin{document}
+\begin{titlepage}
+\begin{center}
+\vspace*{1.1cm}
+{\Large\textbf{UNIVERSIDAD TECNOLÓGICA DE BOLÍVAR}}\\[0.8cm]
+{\LARGE\textbf{INTELIGENCIA ARTIFICIAL}}\\[1cm]
+{\Large\textbf{Fase 3: Pruebas basadas en medidas de desempeño}}\\[0.7cm]
+\textbf{PICKFLOW-AGENT}\\
+Agente de Optimización de Picking en Bodega\\[1cm]
+\textbf{Presentado por}\\[0.2cm]
+Carlos Alberto Acosta Peralta -- T00067799\\
+Ingeniería Mecatrónica\\[0.3cm]
+Yuliana Martelo Santos -- T00078206\\
+Ingeniería en Sistemas\\[0.7cm]
+\textbf{Docente}\\
+Edwin Alexander Puertas del Castillo\\
+\vfill
+Cartagena de Indias, Colombia\\
+18 de octubre de 2026
+\end{center}
+\end{titlepage}
+
+\section{Objetivo y alcance}
+Esta fase evalúa la implementación Python de PICKFLOW-AGENT desarrollada en la Fase 2. El código original se mantiene como agente bajo prueba: recibe el estado del simulador, calcula la utilidad de combinaciones pedido-operario, elige la alternativa de mayor utilidad y ejecuta la asignación. El simulador contiene cinco ubicaciones, cuatro pedidos iniciales y dos operarios; los tiempos de desplazamiento tienen variación aleatoria reproducible por semilla y el picking se estima en 0.75 minutos por ubicación.
+
+Se ejecutaron diez escenarios con cinco repeticiones por escenario, para un total de 50 ejecuciones principales. Además, se realizó una comprobación adicional de reproducibilidad usando la misma semilla dos veces. Todos los datos corresponden a un entorno sintético y no a una bodega real.
+
+\section{Medidas de desempeño y criterios}
+\subsection{Reducción del tiempo promedio}
+La meta SMART del diseño original establece una reducción de al menos 20\% frente al método de asignación actual durante dos semanas de operación en una bodega piloto. Como no hay datos operativos reales ni una observación de dos semanas disponible, se utiliza una estrategia base FIFO simplificada como referencia experimental; esta comparación no equivale al método real de una bodega.
+\[
+R=\frac{T_{\text{base}}-T_{\text{agente}}}{T_{\text{base}}}\times100\%.
+\]
+Criterio: reducción media $R\geq20\%$. Se reporta la media y desviación estándar de la reducción a lo largo de cinco semillas.
+
+\subsection{Tasa de finalización}
+\[
+C=\frac{\text{pedidos completados}}{\text{pedidos asignados}}\times100\%.
+\]
+Criterio operativo propuesto: tasa media de finalización de al menos 90\%. Este umbral es complementario y se propone para evaluar la implementación; no reemplaza la meta SMART original.
+
+\subsection{Reproducibilidad}
+Se ejecuta dos veces el escenario estándar con la misma semilla y se comparan las secuencias de decisiones, acciones y resumen, excluyendo las marcas de tiempo. Criterio: resultados iguales.
+
+\subsection{Manejo de fallas}
+Se evalúan una ubicación inexistente y la ausencia de operarios. El comportamiento aceptable es registrar la condición, evitar declarar pedidos completados incorrectamente y terminar sin una excepción no controlada.
+
+\section{Escenarios de prueba}
+\begin{longtable}{p{0.10\textwidth} p{0.61\textwidth} p{0.20\textwidth}}
+\toprule
+\textbf{ID} & \textbf{Escenario} & \textbf{Tipo}\\
+\midrule
+S01 & Carga estándar con cuatro pedidos y dos operarios & Normal\\
+S02 & Carga baja: un pedido & Límite inferior\\
+S03 & Carga alta: seis pedidos & Carga alta\\
+S04 & Prioridad alta en todos los pedidos & Límite de prioridad\\
+S05 & Prioridad baja en todos los pedidos & Límite de prioridad\\
+S06 & Un solo operario disponible & Capacidad limitada\\
+S07 & Ruta con ubicaciones repetidas & Caso límite\\
+S08 & Entorno adverso con mayor variabilidad de viaje & Adverso\\
+S09 & Pedido con ubicación inválida Z99 & Falla esperada\\
+S10 & Ningún operario disponible & Falla esperada\\
+\bottomrule
+\end{longtable}
+
+\section{Tabla de resultados}
+Los tiempos se expresan en minutos simulados como media $\pm$ desviación estándar muestral. La reducción compara el agente con la estrategia base FIFO ejecutada con la misma semilla. El indicador «¿cumple?» de la tabla corresponde al criterio de finalización para escenarios operativos y al manejo controlado de la condición para los escenarios de falla; la meta de reducción del 20\% se analiza por separado.
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.055\textwidth} p{0.14\textwidth} p{0.04\textwidth} p{0.34\textwidth} p{0.19\textwidth} p{0.055\textwidth}}
+\toprule
+\textbf{ID} & \textbf{Escenario} & \textbf{Casos} & \textbf{Resultado\\obtenido} & \textbf{Umbral} & \textbf{¿Cumple?}\\
+\midrule
+S01 & Carga estándar & 5 & 100.0\% finalización; 16.16 $\pm$ 0.47 min; reducción FIFO 0.1\% $\pm$ 0.6\% & finalización $\geq 90\%$; meta SMART de reducción $\geq 20\%$ evaluada aparte & Sí \\
+S02 & Carga baja: un pedido & 5 & 100.0\% finalización; 4.00 $\pm$ 0.18 min; reducción FIFO 0.0\% $\pm$ 0.0\% & finalización $\geq 90\%$; meta SMART de reducción $\geq 20\%$ evaluada aparte & Sí \\
+S03 & Carga alta: seis pedidos & 5 & 100.0\% finalización; 24.17 $\pm$ 0.57 min; reducción FIFO 0.2\% $\pm$ 0.6\% & finalización $\geq 90\%$; meta SMART de reducción $\geq 20\%$ evaluada aparte & Sí \\
+S04 & Prioridad alta & 5 & 100.0\% finalización; 18.28 $\pm$ 0.49 min; reducción FIFO -12.1\% $\pm$ 0.9\% & finalización $\geq 90\%$; meta SMART de reducción $\geq 20\%$ evaluada aparte & Sí \\
+S05 & Prioridad baja & 5 & 100.0\% finalización; 17.79 $\pm$ 0.28 min; reducción FIFO -12.1\% $\pm$ 1.4\% & finalización $\geq 90\%$; meta SMART de reducción $\geq 20\%$ evaluada aparte & Sí \\
+S06 & Un operario disponible & 5 & 100.0\% finalización; 18.19 $\pm$ 0.29 min; reducción FIFO 9.9\% $\pm$ 0.2\% & finalización $\geq 90\%$; meta SMART de reducción $\geq 20\%$ evaluada aparte & Sí \\
+S07 & Ubicaciones repetidas & 5 & 100.0\% finalización; 19.26 $\pm$ 0.65 min; reducción FIFO -0.2\% $\pm$ 0.5\% & finalización $\geq 90\%$; meta SMART de reducción $\geq 20\%$ evaluada aparte & Sí \\
+S08 & Entorno adverso: mayor variabilidad de viaje & 5 & 100.0\% finalización; 19.98 $\pm$ 0.65 min; reducción FIFO 0.2\% $\pm$ 0.4\% & finalización $\geq 90\%$; meta SMART de reducción $\geq 20\%$ evaluada aparte & Sí \\
+S09 & Falla esperada: ubicación inválida & 5 & Excepción: KeyError: 'Z99' & manejo controlado de ubicación inválida & No \\
+S10 & Falla esperada: sin operarios disponibles & 5 & Sin excepción; pedidos pendientes & no asignar pedidos si no hay operarios; registrar condición & Sí \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Análisis de resultados}
+En los escenarios operativos, el agente completó el 100\% de los pedidos en promedio, por lo que superó el umbral complementario de finalización del 90\%. Sin embargo, la meta SMART de reducción temporal del 20\% no se alcanzó en ninguno de los escenarios comparados con FIFO. En el escenario estándar, la reducción media fue cercana a cero; en escenarios de prioridad alta o baja, el tiempo del agente resultó mayor que el de la línea base. Estos resultados indican que la función actual $U(o,p)=10\,\text{prioridad}(o)-2\,\text{distancia}(p,o)$ prioriza la prioridad del pedido y no garantiza una reducción significativa del tiempo total.
+
+La comprobación con la misma semilla produjo las mismas decisiones, acciones y resultados, de modo que la ejecución simulada es reproducible cuando se conservan el código, los datos y la semilla. Las marcas de tiempo del registro cambian, como es esperable.
+
+El escenario S09 reveló un defecto: la ubicación inexistente Z99 produce una excepción \texttt{KeyError} al consultar la distancia. Por ello, el manejo de esta falla no cumple el criterio de robustez. Se recomienda validar las ubicaciones antes de calcular utilidad y registrar el pedido como inválido sin interrumpir toda la ejecución. En S10, el agente se detiene cuando no hay operarios y deja los pedidos pendientes, sin declararlos completados; se recomienda además emitir un evento explícito de falta de recursos.
+
+\section{Mejoras propuestas}
+\begin{enumerate}[leftmargin=*]
+\item Validar las ubicaciones de cada pedido antes de llamar a la función de distancia y manejar errores de entrada de forma controlada.
+\item Replantear la función de utilidad para considerar el tiempo total esperado, la distancia, la prioridad y el equilibrio de carga; la prioridad no debe dominar necesariamente la eficiencia temporal.
+\item Comparar contra el método actual real de la bodega cuando se disponga de datos; FIFO se usa aquí solo como referencia sintética.
+\item Ejecutar una evaluación prolongada con datos anonimizados de dos semanas, conservando los registros de tiempos y asignaciones.
+\item Ampliar el modelo con llegadas dinámicas, indisponibilidad de operarios, congestión y variación de tiempos de picking.
+\end{enumerate}
+
+\section{Evidencias y reproducibilidad}
+El proyecto genera los siguientes artefactos:
+\begin{itemize}[leftmargin=*]
+\item \texttt{logs/Sxx\_repNN\_seedNNNN.jsonl}: log de cada ejecución, con percepciones, decisiones, acciones, resumen y evaluación de prueba.
+\item \texttt{resultados/resumen\_fase3.csv}: resumen por escenario.
+\item \texttt{resultados/detalle\_repeticiones.csv} y \texttt{resultados/detalle\_repeticiones.json}: detalle de las 50 ejecuciones.
+\item \texttt{resultados/reproducibilidad.json}: resultado de la prueba de repetibilidad con semilla idéntica.
+\end{itemize}
+Para repetir las pruebas, ejecutar \texttt{python fase3\_tests.py} desde la carpeta del proyecto. El código utiliza Python 3.10 o superior y la biblioteca estándar.
+
+\section{Conclusión}
+La prueba cuantitativa muestra que la versión actual completa los pedidos válidos en el entorno simulado, pero no evidencia la reducción del 20\% exigida por la meta SMART. También identifica una falla concreta ante ubicaciones inválidas. Por tanto, el siguiente ciclo de desarrollo debe enfocarse en mejorar la función de utilidad y la validación de entradas, y luego repetir la evaluación antes de afirmar que la meta de eficiencia se ha alcanzado. Los resultados no deben generalizarse a una bodega real sin mediciones operativas.
+\end{document}
